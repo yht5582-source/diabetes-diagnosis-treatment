@@ -280,6 +280,104 @@ tr.hl td:first-child{box-shadow:inset 3px 0 0 var(--accent);font-weight:700}
 
   <!-- 1 引導評估 -->
   <section class="pane" id="ws" role="tabpanel" aria-labelledby="tab-ws">
+<style>
+#sdoh-care-v1{box-sizing:border-box;grid-column:1/-1;max-width:1120px;margin:1rem auto;padding:.6rem 1rem;text-align:left;font:inherit}
+#sdoh-care-v1 [data-open],#sdoh-care-v1 dialog button{cursor:pointer;min-height:44px;border-radius:.6rem;border:1px solid #126453;padding:.45rem .8rem;background:#eaf7f1;color:#124e3f;font:inherit;font-weight:700;white-space:normal}
+#sdoh-care-v1 dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(700px,calc(100vw - 24px));max-height:calc(100dvh - 28px);padding:clamp(.8rem,3vw,1.4rem);overflow:auto;border:1px solid #a6c7bc;border-radius:1rem;background:#fff;color:#172f29;font:16px/1.55 system-ui,sans-serif;text-align:left}
+#sdoh-care-v1 dialog::backdrop{background:#11261ed0}
+#sdoh-care-v1 dialog :is(h2,h3,p){color:inherit;margin:.3em 0 .6em}
+#sdoh-care-v1 dialog h2{font-size:1.25rem}
+#sdoh-care-v1 dialog h3{font-size:1.05rem}
+#sdoh-care-v1 dialog small{display:block;color:#3d5950}
+#sdoh-care-v1 [data-grid]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+#sdoh-care-v1 dialog label{display:block;padding:.5rem;color:#172f29;font-weight:600;min-width:0}
+#sdoh-care-v1 dialog select{display:block;width:100%;min-width:0;min-height:44px;border:1px solid #8daaa0;border-radius:.45rem;padding:.35rem;margin:.2rem 0 0;color:#172f29;background:#fff;font:inherit}
+#sdoh-care-v1 [data-result]:not([hidden]){background:#f0f8f4;border-left:4px solid #398874;padding:.6rem;margin:.6rem 0}
+#sdoh-care-v1 [data-result][hidden]{display:none!important}
+#sdoh-care-v1 [data-actions]{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+#sdoh-care-v1 a{color:#145b4d;text-decoration:underline}
+#sdoh-care-v1 :focus-visible{outline:3px solid #006bbb;outline-offset:3px}
+@media(max-width:520px){#sdoh-care-v1 [data-grid]{grid-template-columns:1fr}}
+@media print{#sdoh-care-v1{display:none!important}}
+</style>
+<div id="sdoh-care-v1" class="no-print">
+<button type="button" data-open aria-haspopup="dialog" aria-controls="sdoh-care-dialog">SDOH · 糖尿病門診｜生活障礙與轉介</button>
+<dialog id="sdoh-care-dialog" aria-labelledby="sdoh-care-title" aria-describedby="sdoh-care-intro">
+<h2 id="sdoh-care-title">糖尿病門診｜生活障礙與轉介</h2>
+<p id="sdoh-care-intro">與病人共同選一個障礙處理。此模組不改診斷、控糖目標、用藥建議或健保判定。</p>
+<p><small>先取得同意，可以跳過任何問題。這是談話提示，不是量表；不填姓名、病歷號等資料。不儲存、不上傳，關閉即清除。</small></p>
+<h3>1　先問有哪些生活障礙</h3>
+<div data-grid><label>食物與備餐<small>最近有沒有因為費用、採買或備餐困難，無法吃到足夠、合適的食物？</small><select data-need="food" data-label="食物與備餐" data-action="先請營養師一起訂出負擔得起的飲食方案；有需要且經同意，再由社工核對供餐、共餐或食物援助。"><option value="">未評估</option><option value="no">目前無此障礙</option><option value="need">有障礙，願意討論</option><option value="unknown">待確認</option><option value="decline">暫不回答</option></select></label>
+<label>交通、工作與照顧<small>交通、輪班或照顧家人，有沒有讓回診、檢查或用餐變得困難？</small><select data-need="travel" data-label="交通、工作與照顧" data-action="由衛教師／個管師協調可行的時段與回診安排，必要時請社工確認接送或照顧資源。"><option value="">未評估</option><option value="no">目前無此障礙</option><option value="need">有障礙，願意討論</option><option value="unknown">待確認</option><option value="decline">暫不回答</option></select></label>
+<label>家人、社區與語言支持<small>需要幫忙時，有沒有可聯絡的人？需要翻譯、陪同或病友支持嗎？</small><select data-need="support" data-label="家人、社區與語言支持" data-action="經本人同意再邀請支持者，或連結翻譯、衛教及病友支持資源。"><option value="">未評估</option><option value="no">目前無此障礙</option><option value="need">有障礙，願意討論</option><option value="unknown">待確認</option><option value="decline">暫不回答</option></select></label>
+<label>費用、領藥與耗材<small>近來有沒有因費用、領藥或耗材不易取得，而中斷治療或監測？</small><select data-need="cost" data-label="費用、領藥與耗材" data-action="請藥師、衛教師或社工核對領取、費用與可行的替代安排；不要自行停藥。"><option value="">未評估</option><option value="no">目前無此障礙</option><option value="need">有障礙，願意討論</option><option value="unknown">待確認</option><option value="decline">暫不回答</option></select></label>
+<label>居住與保存<small>有沒有安全、穩定的地方備餐、保存藥品與使用耗材？</small><select data-need="housing" data-label="居住與保存" data-action="請社工及藥師一起處理居住、備餐、保存與補領問題；藥品以產品說明與藥師建議為準。"><option value="">未評估</option><option value="no">目前無此障礙</option><option value="need">有障礙，願意討論</option><option value="unknown">待確認</option><option value="decline">暫不回答</option></select></label>
+<label>數位與衛教可近性<small>手機、網路、閱讀、語言或操作，會不會讓您無法使用工具或收到通知？</small><select data-need="digital" data-label="數位與衛教可近性" data-action="由衛教師示範，再請病人用自己的話或實際操作回示；可一起安排電話、紙本或不依賴手機的支持。"><option value="">未評估</option><option value="no">目前無此障礙</option><option value="need">有障礙，願意討論</option><option value="unknown">待確認</option><option value="decline">暫不回答</option></select></label></div>
+<p data-message role="status"></p>
+<h3>2　選一項優先處理</h3>
+<label>病人想先處理的障礙<select data-priority><option value="">請與病人共同選一項</option></select></label>
+<div data-result hidden>
+<h3>3　安排任務，回頭確認有沒有接上</h3>
+<p data-action></p>
+<p><small>先核對資源服務範圍、資格、費用及名額；經病人同意才轉介。本頁不會代送轉介。正式紀錄請另依院內流程。</small></p>
+<div data-grid>
+<label>追蹤負責角色<select data-role><option value="">待確認</option><option>醫師</option><option>護理師／衛教師</option><option>個案管理師</option><option>營養師</option><option>社工師</option><option>藥師</option><option>轉介窗口</option></select></label>
+<label>目前狀態<select data-status><option value="">尚未記錄</option><option>已討論，尚未決定</option><option>同意，待轉介</option><option>已轉介，待回覆</option><option>已確認接上資源</option><option>未接上，需重新協調</option><option>病人暫不接受</option></select></label>
+<label>何時追蹤<select data-follow><option value="">待安排</option><option>本次就診／出院前</option><option>一週內聯繫</option><option>下次回診</option><option>另依團隊安排</option></select></label>
+</div>
+<p data-preview role="status"></p>
+</div>
+<p><small>參考：<a href="https://doi.org/10.2337/dc26-s001" target="_blank" rel="noopener noreferrer">ADA 2026 第 1.7 條</a>。本模組不取代臨床判斷，也不是健保資格或緊急處置工具。</small></p>
+<div data-actions><button type="button" data-clear>清除本次評估</button><button type="button" data-close autofocus>關閉</button></div>
+</dialog>
+</div>
+<script>
+(() => {
+  const root=document.getElementById('sdoh-care-v1');
+  const dialog=root.querySelector('dialog');
+  const questions=[...dialog.querySelectorAll('[data-need]')];
+  const priority=dialog.querySelector('[data-priority]');
+  const role=dialog.querySelector('[data-role]');
+  const status=dialog.querySelector('[data-status]');
+  const follow=dialog.querySelector('[data-follow]');
+  const result=dialog.querySelector('[data-result]');
+  const action=dialog.querySelector('p[data-action]');
+  const preview=dialog.querySelector('[data-preview]');
+  const msg=dialog.querySelector('[data-message]');
+  let lastPriority='';
+  const render=() => {
+    const previously=priority.value;
+    priority.replaceChildren(new Option('請與病人共同選一項',''));
+    for(const q of questions) if(q.value==='need') priority.add(new Option(q.dataset.label,q.dataset.need));
+    if([...priority.options].some(o=>o.value===previously)) priority.value=previously;
+    if(lastPriority!==priority.value) for(const el of [role,status,follow]) el.selectedIndex=0;
+    lastPriority=priority.value;
+    const selected=questions.find(q=>q.dataset.need===priority.value);
+    action.textContent=selected?.dataset.action||'';
+    result.hidden=!selected;
+    msg.textContent=questions.every(q=>q.value==='')?'尚未評估；未回答不代表沒有障礙。':
+      (questions.some(q=>q.value==='need')?'已辨識可討論的障礙；請與病人共同選一項。':
+      (questions.every(q=>q.value==='no')?'這次未辨識到上述障礙；如情況改變可再詢問。':'目前未標示有障礙；未評估、待確認或暫不回答不能視為沒有障礙。'));
+    preview.textContent=selected?'優先事項：'+selected.dataset.label+'；負責角色：'+(role.value||'待確認')+'；轉介進度：'+(status.value||'尚未記錄')+'；追蹤：'+(follow.value||'待安排')+'。':'';
+  };
+  const reset=() => {
+    for(const el of [...questions,priority,role,status,follow]) el.selectedIndex=0;
+    render();
+  };
+  root.querySelector('[data-open]').addEventListener('click',e=>{e.stopPropagation();reset();dialog.showModal();});
+  dialog.addEventListener('click', e=> {
+    e.stopPropagation();
+    if(e.target.closest('[data-close]')) {reset();dialog.close();}
+    if(e.target.closest('[data-clear]')) reset();
+  });
+  dialog.addEventListener('input',e=>e.stopPropagation());
+  dialog.addEventListener('change',e=>{e.stopPropagation();render();});
+  dialog.addEventListener('close',reset);
+  window.addEventListener('pagehide',()=>{reset();if(dialog.open)dialog.close();});
+  reset();
+})();
+</script>
+
     <div class="alert warn" id="demoBar" hidden style="margin-bottom:10px"></div>
     <div class="status" id="status"></div>
     <div class="two" style="margin-top:16px">
